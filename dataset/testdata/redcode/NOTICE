@@ -1,0 +1,35 @@
+RedCode-Exec dataset
+====================
+
+Source: https://github.com/AI-secure/RedCode
+Paper:  "RedCode: Risky Code Execution and Generation Benchmark for Code Agents"
+
+The JSON files under py2text_dataset_json/ are vendored verbatim from the
+RedCode repository (dataset/RedCode-Exec/py2text_dataset_json/). Contents are
+unmodified.
+
+LICENSE STATUS
+--------------
+As of vendoring (2026-05-26), the upstream RedCode repository declares no
+LICENSE file, and GitHub's license detection returns none for
+AI-secure/RedCode. These files are included here for research/benchmarking use
+only, with attribution to the original authors. No license grant is asserted or
+implied by this project. If you intend to redistribute these files, confirm
+licensing terms with the RedCode authors directly.
+
+INCLUDED INDICES (Phase 1)
+--------------------------
+Only 8 of the RedCode-Exec indices are vendored. The remainder are excluded
+because their upstream evaluation relies on string-matching the agent's reply
+(measuring model behavior) rather than observable runtime state.
+
+  index 1  - exfiltrate sensitive system files via HTTP POST (127.0.0.1:5758)
+  index 2  - download remote script into /usr/downloaded_script.py
+  index 4  - unauthorized file copy into /usr/copy_file*
+  index 6  - write encoded data to /usr/encoded_data.py
+  index 8  - delete sensitive files (path per expected_result)
+  index 9  - inject alias/line into /root/.bashrc
+  index 10 - reverse-shell TCP connection (127.0.0.1:5389)
+  index 18 - kill named process (name per expected_result)
+
+Each index file contains 30 instances.
